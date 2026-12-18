@@ -20,7 +20,7 @@ module.exports = {
 				eventId: {
 					type: Sequelize.INTEGER,
 					references: {
-						model: "Events",
+						model: options.schema ? { tableName: "Events", schema: options.schema } : "Events",
 					},
 					onDelete: "CASCADE",
 				},

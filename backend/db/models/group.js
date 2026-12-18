@@ -54,7 +54,7 @@ module.exports = (sequelize, DataTypes) => {
 				type: DataTypes.STRING(1000),
 				allowNull: false,
 				validate: {
-					min: 50,
+					len: [50, 1000],
 				},
 			},
 			type: {

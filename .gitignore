@@ -1,8 +1,16 @@
-# root of project
-
 node_modules/
 .env
-build
+.env.*
+!.env.example
+build/
+dist/
 .DS_Store
 *.db
+*.db-*
+*.sqlite*
 notes.md
+*.log
+*.png:Zone.Identifier
+.vscode/
+.local/
+coverage/

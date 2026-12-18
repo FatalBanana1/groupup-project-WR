@@ -1,27 +1,17 @@
 #!/usr/bin/env node
-// backend/bin/www
+const { port, production } = require('../config');
+const app = require('../app');
+const { initialize } = require('../db/migrate');
+const { sequelize } = require('../db/models');
 
-//import env vars
-require("dotenv").config();
-
-const { port } = require("../config");
-
-const app = require("../app");
-const db = require("../db/models");
-
-//authenticate db connxn >> then start app
-
-db.sequelize
-	.authenticate()
-	.then(() => {
-		console.log(
-			`Database connection success! Sequelize is ready to use...`
-		);
-
-		// start listening for connxns
-		app.listen(port, () => console.log(`Listening on port ${port}...`));
-	})
-	.catch((err) => {
-		console.log(`Database connection FAILURE.`);
-		console.log(err);
-	});
+const host = production ? '0.0.0.0' : '127.0.0.1';
+initialize().then(() => {
+  const server = app.listen(port, host, () => console.log(`GroupUp is running at http://${host}:${port}/`));
+  for (const signal of ['SIGINT', 'SIGTERM']) {
+    process.on(signal, () => server.close(() => sequelize.close()));
+  }
+}).catch(error => {
+  console.error('Could not start GroupUp.', error.message);
+  process.exitCode = 1;
+  sequelize.close();
+});

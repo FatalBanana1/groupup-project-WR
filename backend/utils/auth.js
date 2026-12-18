@@ -1,72 +1,49 @@
-// authentication
-// jwt
-// utils
+const jwt = require('jsonwebtoken');
+const { randomBytes } = require('node:crypto');
+const { secret, production } = require('../config');
+const { User } = require('../db/models');
+const { check } = require('./validation');
 
-// imports
-const jwt = require("jsonwebtoken");
-const { jwtConfig } = require("../config");
-const { User } = require("../db/models");
-const { secret, expiresIn } = jwtConfig;
+const opts = { httpOnly: true, secure: production, sameSite: 'lax', path: '/' };
+const session = 'groupup_session';
 
-// settokencookie
-// sends jwt cookie
-const setTokenCookie = (res, user) => {
-	// Create the token.
-	const token = jwt.sign(
-		{ data: user.toSafeObject() },
-		secret,
-		{ expiresIn: parseInt(expiresIn) } // 604,800 seconds = 1 week
-	);
-
-	const isProduction = process.env.NODE_ENV === "production";
-
-	// Set the token cookie
-	res.cookie("token", token, {
-		maxAge: expiresIn * 1000, // maxAge in milliseconds
-		httpOnly: true,
-		secure: isProduction,
-		sameSite: isProduction && "Lax",
-	});
-
-	return token;
-};
-
-// restore user
-// restore the session user based on the contents of the jwt cookie
-const restoreUser = (req, res, next) => {
-	// token parsed from cookies
-	const { token } = req.cookies;
-	req.user = null;
-
-	return jwt.verify(token, secret, null, async (err, jwtPayload) => {
-		if (err) {
-			return next();
-		}
-
-		try {
-			const { id } = jwtPayload.data;
-			req.user = await User.scope("currentUser").findByPk(id);
-		} catch (e) {
-			res.clearCookie("token");
-			return next();
-		}
-
-		if (!req.user) res.clearCookie("token");
-
-		return next();
-	});
-};
-
-// if no current user, return error
-const requireAuth = function (req, _res, next) {
-	if (req.user) return next();
-
-	const err = new Error("Authentication required");
-	err.title = "Authentication required";
-	err.errors = ["Authentication required"];
-	err.status = 401;
-	return next(err);
-};
-
-//exports
-module.exports = { setTokenCookie, restoreUser, requireAuth };
+function csrf(req, res, next) {
+  res.set('Cache-Control', 'no-store');
+  let token = req.cookies.groupup_csrf;
+  if (!['GET', 'HEAD', 'OPTIONS'].includes(req.method)) {
+    check(token && token === req.get('X-CSRF-Token') && req.get('Sec-Fetch-Site') !== 'cross-site',
+      'Refresh this page and try again.', 403);
+    req.body ||= {};
+  }
+  if (!token) {
+    token = randomBytes(32).toString('hex');
+    res.cookie('groupup_csrf', token, opts);
+  }
+  res.locals.csrfToken = token;
+  next();
+}
+async function restore(req, res, next) {
+  const token = req.cookies[session];
+  if (token) {
+    let payload;
+    try {
+      payload = jwt.verify(token, secret, { algorithms: ['HS256'] });
+    } catch {
+      res.clearCookie(session, opts);
+    }
+    if (payload) req.user = await User.findByPk(payload.sub);
+  }
+  next();
+}
+function auth(req, _res, next) {
+  check(req.user, 'Sign in to continue.', 401);
+  next();
+}
+function signIn(res, user) {
+  const token = jwt.sign({ sub: String(user.id) }, secret, { expiresIn: '7d' });
+  res.cookie(session, token, { ...opts, maxAge: 7 * 86400000 }).json({ user });
+}
+function signOut(_req, res) {
+  res.clearCookie(session, opts).json({ user: null });
+}
+module.exports = { csrf, restore, auth, signIn, signOut };

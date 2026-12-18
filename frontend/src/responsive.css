@@ -1,0 +1,112 @@
+@media (max-width: 1080px) {
+  .hero .wrap { min-height: 400px; }
+  .intro { width: 59%; }
+  .hero-search label { padding-inline: 10px; }
+  .hero-search .primary { padding-inline: 14px; }
+  .card-info { padding: 16px; }
+  .cards { gap: 19px; }
+  .pair { grid-template-columns: 1.2fr 1fr; gap: 32px; }
+  .large-cover { aspect-ratio: 1.25; }
+  .filters { flex-wrap: wrap; }
+  .filters .search { min-width: 180px; }
+  .faces { flex-wrap: wrap; }
+}
+@media (max-width: 890px) {
+  header > .wrap { gap: 25px; }
+  header .actions, header nav.row { gap: 18px; }
+  header .new { display: none; }
+  .listing .create { display: flex; }
+  .hero .wrap { min-height: 0; }
+  .hero h1 { font-size: clamp(2.1rem, 5vw, 3.2rem); }
+  .hero p { font-size: 1rem; }
+  .hero-search { flex-wrap: wrap; gap: 10px 0; }
+  .hero-search .primary { width: 100%; }
+  .hero-search label { padding: 8px; }
+  .intro { padding: 38px 0; width: 57%; }
+  .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .home .card:nth-child(3) { display: none; }
+  .filters .search:first-child { flex-basis: 50%; }
+  .filters > select, .filters > button { flex: 1; }
+  .pair { grid-template-columns: 1fr 1fr; gap: 24px; }
+  .lead { align-items: start; }
+  .large-cover { aspect-ratio: 1.1; }
+  .story aside { padding: 17px; }
+  .facts { gap: 10px; font-size: .93rem; }
+  .faces > span { margin-right: -8px; }
+  .tools { flex-wrap: wrap; gap: 17px; }
+  .tools .search { min-width: 215px; }
+  .people li { padding: 14px 18px; }
+}
+@media (max-width: 700px) {
+  .wrap { width: 91%; }
+  header > .wrap { flex-wrap: wrap; gap: 0; padding-top: 14px; }
+  header .logo { font-size: 1.53rem; }
+  header .logo img { width: 32px; height: 32px; margin-right: 4px; }
+  header nav.row { order: 3; width: 100%; justify-content: center; height: 51px; gap: 40px; }
+  header .actions { gap: 13px; }
+  header .primary { min-height: 39px; padding: 9px 14px; }
+  header button, summary, nav a { font-size: .88rem; }
+  summary { max-width: 158px; }
+  .hero .wrap { display: flex; flex-direction: column; }
+  .hero-art { width: min(78%, 330px); max-height: none; position: static; transform: none; margin: -20px 0 -6px; }
+  .intro { width: 100%; padding-bottom: 15px; }
+  .hero h1 { font-size: clamp(2rem, 9.1vw, 3.4rem); }
+  .hero p { margin: 15px 0 20px; }
+  .intro .text-link { margin: 16px auto 0; }
+  .hero-search { padding: 8px; }
+  .hero-search label { gap: 6px; }
+  .hero-search input, .search input, select, .field input, .field select, .field textarea { font-size: 1rem; }
+  .card-info { padding: 18px; }
+  .section-title { margin-bottom: 17px; }
+  .section-title h2 { font-size: 1.4rem; }
+  .section-title a, .section-title button { font-size: .86rem; flex: none; }
+  .home section, .home section + section { margin-top: 33px; }
+  .listing { padding-top: 26px; }
+  .listing h1 { font-size: 1.9rem; }
+  .create { padding: 8px 10px; font-size: .79rem; min-height: 36px; }
+  .create svg { display: none; }
+  .tabs { margin-top: 10px; }
+  .filters { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; margin: 18px 0 24px; }
+  .filters .search { min-width: 0; }
+  .filters .search:first-child, .filters:has(select + select) .city { grid-column: 1/-1; }
+  .filters select { padding: 10px; }
+  .pair { grid-template-columns: 100%; }
+  .toolbar { margin: 19px 0; }
+  .toolbar .text-link, .toolbar .back { font-size: .85rem; }
+  .large-cover { aspect-ratio: 1.61; border-radius: 15px; }
+  .lead h1 { margin: 9px 0 19px; }
+  .story, .related { margin-top: 28px; padding-top: 25px; }
+  .story p { font-size: 1rem; line-height: 1.68; }
+  .summary { gap: 15px; margin-block: 23px; }
+  .summary > div:first-child { width: 85px; height: 78px; border-radius: 12px; }
+  .summary h1 { font-size: 1.8rem; }
+  .summary .eyebrow { font-size: .85rem; }
+  .tools .search { max-width: none; flex-basis: 100%; }
+  .pills { gap: 6px; }
+  .pills button { padding: 8px 11px; font-size: .81rem; }
+  .people li { grid-template-columns: minmax(0,1fr) auto; padding: 14px; }
+  .people li > div:last-child { grid-column: 1/-1; }
+  .people li > div:first-child { gap: 10px; }
+  dialog { padding: 23px 18px; }
+  .split:has(input[type=datetime-local]) { grid-template-columns: minmax(0,1fr); }
+  .demos .secondary { padding-inline: 8px; }
+  footer { margin-top: 54px; }
+}
+@media (max-width: 570px) {
+  .cards { grid-template-columns: minmax(0,1fr); }
+  .home .card:nth-child(3) { display: flex; }
+  footer > .row { flex-direction: column; gap: 17px; }
+}
+@media (max-width: 400px) {
+  .listing h1 { font-size: 1.55rem; }
+  .hero-search input { font-size: .9rem; }
+  .hero-search label { padding-inline: 5px; }
+  .people li { font-size: .86rem; }
+  .badge { padding: 5px 8px; font-size: .76rem; }
+  .section-title h2 { font-size: 1.19rem; }
+  .faces { flex-wrap: wrap; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; }
+  .card:hover { transform: none; }
+}

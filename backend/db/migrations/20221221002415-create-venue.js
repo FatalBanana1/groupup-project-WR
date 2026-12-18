@@ -20,7 +20,7 @@ module.exports = {
 				groupId: {
 					type: Sequelize.INTEGER,
 					references: {
-						model: "Groups",
+						model: options.schema ? { tableName: "Groups", schema: options.schema } : "Groups",
 					},
 					onDelete: "CASCADE",
 				},

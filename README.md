@@ -1,150 +1,94 @@
-# Groupup - by Wasiq Rashid
+# GroupUp
 
-## **About**
+**Find a group, meet your neighbors, and plan your next event.**
 
-Groupup is a full-stack web application inspired by Meetup. The build currently supports 5 features for user interactivity:
+I built GroupUp, a Meetup-inspired app, as my first full-stack project in two weeks. This version keeps the original homepage illustration and brings group discovery, event planning, and member management together on desktop and mobile.
 
-1. Groups: Full CRUD
-2. Events: Full CRUD
-3. Memberships: Full CRUD
-4. Attendances: Full CRUD
-5. Searchbar: Search for Groups
+![GroupUp homepage with an interest and city search beside the original illustration](./docs/screenshots/home.jpg)
 
-### Background:
+[Run locally](#run-locally) · [Explore the app](#explore-the-app) · [API guide](./ApiDocs.md) · [Database diagram](./groupup-wr-diagram.png)
 
-This app allows users to create or explore groups and create or explore events within groups. Users can also join groups or join events.
+## Run locally
 
-This was my first Full Stack Application. I spent 2 weeks developing this and polishing it. I also worked hard to make this app compatible for Mobile Users. Try it out!
+Use Node.js 22.12 or newer and npm. From the repository root on Windows, run the following in PowerShell.
 
-## ✨ **Features**:
+```powershell
+.\install.cmd
+.\start.cmd
+```
 
-### Splash Page
+On macOS or Linux, or to run the same steps directly with npm, use the following commands.
 
-![img](https://media.discordapp.net/attachments/1084619922384101588/1084620994787946496/image.png?width=1724&height=837)
+```sh
+npm ci --include=dev
+npm run build
+npm start
+```
 
-### Explore Groups
+Open [GroupUp on localhost](http://127.0.0.1:5037/). Express serves the app and API together. The first launch creates a local SQLite database and, if it has no users, adds sample groups, upcoming events, and demo accounts. Later starts keep your changes.
 
-![img](https://media.discordapp.net/attachments/1084619922384101588/1084621088824246292/image.png?width=838&height=891)
+Choose **Log in** and select a demo account to try the app without registering.
 
-### Explore Events
+| Demo account | Try it out |
+| --- | --- |
+| Organizer | Open Hudson Valley Hikers, create an event, or manage member roles. |
+| Member | Check My events and open a reservation to see the cancellation flow. |
+| Visitor | Find a public group to join, or request access to a private group. |
 
-![img](https://media.discordapp.net/attachments/1084619922384101588/1084621200602435604/image.png?width=954&height=891)
+To start without sample data, set `DEMO_DATA=false` before the first launch. Optional settings are in [backend/.env.example](./backend/.env.example). Keep local settings in `backend/.env`.
 
-### Group Details Page
+## Explore the app
 
-![img](https://media.discordapp.net/attachments/1084619922384101588/1084621441632305273/image.png?width=1443&height=891)
+### Explore groups
 
-### Event Details Page
+Search by interest or city, switch between online and in-person groups, or return to groups you’ve joined.
 
-![img](https://media.discordapp.net/attachments/1084619922384101588/1084621326821638164/image.png?width=1593&height=891)
+![Explore groups with location and format filters and three local groups](./docs/screenshots/groups.jpg)
+
+### Explore events
+
+Filter by date and format. Each card shows the host group, start time, turnout, and price.
+
+![Explore events with upcoming hikes, pottery classes, and live music](./docs/screenshots/events.jpg)
+
+### Group details
+
+Meet the organizer, read about the group, browse its events, and join. Private groups ask the organizer or a co-host to approve requests.
+
+![Hudson Valley Hikers group page with its organizer and current membership](./docs/screenshots/group.jpg)
+
+### Event details
+
+Check the meeting place, schedule, and remaining seats. RSVP, join the waitlist when the event is full, or cancel an existing reservation.
+
+![A morning on Mount Beacon with time, venue, capacity, and RSVP controls](./docs/screenshots/event.jpg)
 
 ### Memberships
 
-![img](https://media.discordapp.net/attachments/1084619922384101588/1084621554903683128/image.png?width=1004&height=891)
+Search by name or username and filter by role. Organizers can promote members to co-hosts.
 
-### Attendances
+![Group member directory showing the organizer, co-host, and members](./docs/screenshots/members.jpg)
 
-![img](https://media.discordapp.net/attachments/1084619922384101588/1084621383612497920/image.png?width=765&height=891)
+### Attendance
 
-## 📁 Installation
+See who’s coming. Hosts can review the waitlist and confirm attendees as places open.
 
-1. Clone this repository (only this branch)
+![Event attendee directory with status filters and name search](./docs/screenshots/attendees.jpg)
 
-2. Install dependencies in both front and backend directories
+## Development
 
-    ```bash
-    npm install
-    ```
+The project uses JavaScript throughout. The [React frontend](./frontend/src) uses Vite, Redux, React Router, and responsive CSS. The [Express API](./backend/routes/api) uses Sequelize with SQLite locally and PostgreSQL in production.
 
-3. Create a **.env** file based on the example with proper settings for your
-   development environment
+| Command from the repository root | Purpose |
+| --- | --- |
+| `npm test` | Run API tests against an isolated in-memory database. |
+| `npm run dev:backend` | Run Express with file watching. |
+| `npm run dev:frontend` | Start Vite in a second terminal. Use its printed URL for live reload. |
+| `npm run build` | Compile the frontend into `frontend/dist`. |
+| `npm run db:migrate` | Apply pending migrations without starting the server or seeding data. |
 
-4. Make sure the SQLite3 database connection URL is in the **.env** file
+For production, build with development dependencies installed, then run `npm start` with `NODE_ENV=production`, a PostgreSQL `DATABASE_URL`, and a random `JWT_SECRET` of at least 32 characters. Serve over HTTPS for secure cookies. Production skips the demo seed. Back up an existing database and resolve duplicate memberships or attendance records before applying the unique indexes.
 
-5. This starter organizes all tables inside the `express_schema` schema, defined
-   by the `SCHEMA` environment variable. Replace the value for
-   `SCHEMA` with a unique name, **making sure you use the snake_case
-   convention**.
+The [screenshots](./docs/screenshots) and [demo photos](./frontend/public/images/demo/CREDITS.md) are stored with the code. To refresh the gallery, replace the JPEGs using the same filenames.
 
-6. This app uses Sequelize.js as the ORM to handle creating the Database. Go to the backend directory, migrate your database, seed your database, and run the app
-
-    ```bash
-    cd backend
-    ```
-
-    ```bash
-    npm run r
-    ```
-
-    ```bash (both frontend and backend directories )
-    npm start
-    ```
-
-7. To run the React App in development, checkout the [README](./react-app/README.md) inside the `react-app` directory.
-
-## **Tech Stack**
-
-### Languages:
-
-[![JavaScript][javascript-shield]][javascript-url]
-[![Python][python-shield]][python-url]
-[![HTML][html-shield]][html-url]
-[![CSS][css-shield]][css-url]
-
-### Backend Development:
-
-[![Express][express-shield]][express-url]
-[![Sequelize][sequelize-shield]][sequelize-url]
-
-### Frontend Development:
-
-[![react][react-shield]][react-url]
-[![react-router][react-router-shield]][react-router-url]
-[![redux][redux-shield]][redux-url]
-
-### Other Tech:
-
-1. Node.js
-2. SQLite
-3. PostgreSQL
-
-### Future Goals:
-
-1. Implement Group Images feaure
-2. Implement Event Images feaure
-
-## Database Schema Design
-
-![groupup-db-schema]
-
-<!-- MARKDOWN LINKS & IMAGES -->
-
-[groupup-db-schema]: ./groupup-wr-diagram.png
-[javascript-shield]: https://img.shields.io/badge/JavaScript-323330?style=for-the-badge&logo=javascript&logoColor=F7DF1E
-[python-shield]: https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white
-[html-shield]: https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white
-[css-shield]: https://img.shields.io/badge/CSS-239120?&style=for-the-badge&logo=css3&logoColor=white
-[flask-shield]: https://img.shields.io/badge/Flask-000000?style=for-the-badge&logo=flask&logoColor=white
-[sqlite-shield]: https://img.shields.io/badge/SQLite-07405E?style=for-the-badge&logo=sqlite&logoColor=white
-[postgresql-shield]: https://img.shields.io/badge/PostgreSQL-316192?style=for-the-badge&logo=postgresql&logoColor=white
-[react-shield]: https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=61DAFB
-[react-router-shield]: https://img.shields.io/badge/React_Router-CA4245?style=for-the-badge&logo=react-router&logoColor=white
-[redux-shield]: https://img.shields.io/badge/Redux-593D88?style=for-the-badge&logo=redux&logoColor=white
-[linkedin-shield]: https://img.shields.io/badge/LinkedIn-0077B5?style=for-the-badge&logo=linkedin&logoColor=white
-[javascript-url]: https://www.javascript.com/
-[python-url]: https://www.python.org/
-[html-url]: https://www.w3.org/html/
-[css-url]: https://www.w3.org/Style/CSS/Overview.en.html
-[flask-url]: https://flask.palletsprojects.com/en/2.2.x/
-[sqlite-url]: https://www.sqlite.org/index.html
-[postgresql-url]: https://www.postgresql.org/
-[react-url]: https://reactjs.org/
-[react-router-url]: https://reactrouter.com/en/main
-[redux-url]: https://redux.js.org/
-[linkedin-url]: https://www.linkedin.com/in/wasiq-rashid-fsd/
-[portfolio-url]: https://wasiqr-portfolio.onrender.com/
-[express-url]: https://expressjs.com/en/4x/api.html
-[sqlite-url]: https://www.sqlite.org/index.html
-[sequelize-shield]: https://img.shields.io/badge/sequelize-323330?style=for-the-badge&logo=sequelize&logoColor=blue
-[sequelize-url]: https://sequelize.org/docs/v6/
-[express-shield]: https://img.shields.io/badge/Express.js-404D59?style=for-the-badge
+Built by [Wasiq Rashid](https://github.com/FatalBanana1) · [LinkedIn](https://www.linkedin.com/in/wasiq-rashid-fsd/)

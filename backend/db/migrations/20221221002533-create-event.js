@@ -21,7 +21,7 @@ module.exports = {
 					type: Sequelize.INTEGER,
 					allowNull: false,
 					references: {
-						model: "Venues",
+						model: options.schema ? { tableName: "Venues", schema: options.schema } : "Venues",
 					},
 					onDelete: "CASCADE",
 				},
@@ -29,7 +29,7 @@ module.exports = {
 					type: Sequelize.INTEGER,
 					allowNull: false,
 					references: {
-						model: "Groups",
+						model: options.schema ? { tableName: "Groups", schema: options.schema } : "Groups",
 					},
 					onDelete: "CASCADE",
 				},

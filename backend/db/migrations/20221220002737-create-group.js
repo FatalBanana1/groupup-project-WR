@@ -21,7 +21,7 @@ module.exports = {
 				organizerId: {
 					type: Sequelize.INTEGER,
 					references: {
-						model: "Users",
+						model: options.schema ? { tableName: "Users", schema: options.schema } : "Users",
 					},
 				},
 				name: {
